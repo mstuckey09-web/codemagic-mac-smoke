@@ -1,0 +1,17 @@
+workflows:
+  remote-mac-smoke:
+    name: Remote Mac smoke check
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    environment:
+      xcode: latest
+    scripts:
+      - name: Verify Apple silicon, Xcode, and Swift
+        script: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          swift package describe
+          test "$(swift run RemoteMacSmoke)" = "Remote Mac Xcode smoke check passed"
