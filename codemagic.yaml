@@ -1,17 +1,17 @@
 workflows:
-  remote-mac-smoke:
-    name: Remote Mac smoke check
+  project90-xcode26-host:
+    name: Project90 isolated M2 Xcode 26.2 compatibility host
     instance_type: mac_mini_m2
     max_build_duration: 15
     environment:
-      xcode: latest
+      xcode: '26.2'
     scripts:
-      - name: Verify Apple silicon, Xcode, and Swift
+      - name: Verify pinned host and await isolated unsigned validation
         script: |
           set -euo pipefail
           test "$(uname -m)" = arm64
-          sw_vers
           xcodebuild -version
-          xcrun --sdk iphonesimulator --show-sdk-version
-          swift package describe
-          test "$(swift run RemoteMacSmoke)" = "Remote Mac Xcode smoke check passed"
+          test "$(xcodebuild -version | head -n 1)" = 'Xcode 26.2'
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = '26.2'
+          echo 'Project90 source transferred separately over strict-host-key SSH. No Apple authentication/signing/archive/upload.'
+          sleep 780
