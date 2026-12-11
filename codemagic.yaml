@@ -1,12 +1,12 @@
 workflows:
-  project90-xcode26-deployment-60:
-    name: Project90 owner-operated M2 Xcode 26.2 deployment (60m cap)
+  project90-v2-xcode26-deployment-45:
+    name: Project90 V2 owner-operated M2 Xcode 26.2 validation and deployment (45m cap)
     instance_type: mac_mini_m2
-    max_build_duration: 60
+    max_build_duration: 45
     environment:
       xcode: '26.2'
     scripts:
-      - name: Verify pinned host and await owner-operated deployment
+      - name: Verify pinned host and await coordinated V2 validation and owner deployment
         script: |
           set -euo pipefail
           test "$(uname -m)" = arm64
@@ -14,5 +14,7 @@ workflows:
           test "$(xcodebuild -version | head -n 1)" = 'Xcode 26.2'
           test "$(xcrun --sdk iphoneos --show-sdk-version)" = '26.2'
           echo 'Temporary infrastructure only. Owner authenticates and personally authorizes Organizer upload. No automated signing or publishing.'
-          echo 'Cancel immediately after upload and cleanup; 60 minutes is a maximum, not a target. Reserve five minutes for cleanup.'
-          sleep 3300
+          echo 'Initial allocation 45 minutes. Preserve 250 free M2 minutes exclusively for ShelfPilot; start cleanup by minute 40.'
+          echo 'Transfer reviewed private Project90 source over authenticated SSH. Run native tests before credentials/signing; no automatic upload.'
+          echo 'Cancel immediately after successful upload and cleanup. No paid priority, billing changes, private signing-key exports or Xcode Cloud.'
+          sleep 2520
