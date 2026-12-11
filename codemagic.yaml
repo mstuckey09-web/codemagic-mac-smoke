@@ -1,17 +1,18 @@
 workflows:
-  project90-xcode26-host:
-    name: Project90 isolated M2 Xcode 26.2 compatibility host
+  project90-xcode26-deployment-60:
+    name: Project90 owner-operated M2 Xcode 26.2 deployment (60m cap)
     instance_type: mac_mini_m2
-    max_build_duration: 15
+    max_build_duration: 60
     environment:
       xcode: '26.2'
     scripts:
-      - name: Verify pinned host and await isolated unsigned validation
+      - name: Verify pinned host and await owner-operated deployment
         script: |
           set -euo pipefail
           test "$(uname -m)" = arm64
           xcodebuild -version
           test "$(xcodebuild -version | head -n 1)" = 'Xcode 26.2'
           test "$(xcrun --sdk iphoneos --show-sdk-version)" = '26.2'
-          echo 'Project90 source transferred separately over strict-host-key SSH. No Apple authentication/signing/archive/upload.'
-          sleep 780
+          echo 'Temporary infrastructure only. Owner authenticates and personally authorizes Organizer upload. No automated signing or publishing.'
+          echo 'Cancel immediately after upload and cleanup; 60 minutes is a maximum, not a target. Reserve five minutes for cleanup.'
+          sleep 3300
